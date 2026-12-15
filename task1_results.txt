@@ -1,0 +1,117 @@
+# CS-402L Data Science Lab
+## Task 1: Logistic Regression Subscription Predictor
+
+### 1. Dataset Information
+
+- Dataset: Bank Marketing (`bank.csv`)
+- Total rows: 4,521
+- Total columns: 17
+- Input features: `age`, `balance`
+- Target variable: `y`
+
+### 2. LLM-Assisted Data Check
+
+**Prompt used:**
+
+"Review the bank marketing dataset and suggest checks for missing values in age, balance, and y. Also suggest how to verify zero balance records and whether they should be removed during data cleaning."
+
+**LLM suggestion:**
+
+Check missing values in the required columns using pandas. Independently verify missing balance values using two methods. Also count zero balance records using two different methods. Do not automatically remove zero balances because zero is a valid bank balance.
+
+### 3. Verification Results
+
+**Missing values:**
+
+| Column | Missing values |
+|---|---:|
+| age | 0 |
+| balance | 0 |
+| y | 0 |
+
+**Independent verification:**
+
+| Check | Method 1 | Method 2 |
+|---|---:|---:|
+| Missing balance values | 0 | 0 |
+| Zero balance records | 357 | 357 |
+
+Both independent checks produced matching results.
+
+### 4. Data Cleaning Decision
+
+There were no missing values in the required columns (`age`, `balance`, and `y`).
+
+The dataset contained 357 records with zero balance. These records were retained because zero is a valid bank balance and does not indicate missing data.
+
+No rows were removed during cleaning.
+
+Dataset shape after cleaning: **4,521 rows and 17 columns.**
+
+### 5. Model Training and Evaluation
+
+Algorithm: Logistic Regression
+
+Preprocessing: StandardScaler
+
+Pipeline: StandardScaler + Logistic Regression
+
+Data splitting:
+- Training data: 3,616 records (80%)
+- Testing data: 905 records (20%)
+- Random state: 42
+- Stratification: Enabled
+
+Maximum iterations: 1000
+
+**Test Accuracy: 0.885 (88.5%)**
+
+### 6. Model Saving
+
+The trained machine learning pipeline was saved using Joblib.
+
+Saved file: `logistic_model.joblib`
+
+The model was saved successfully at:
+
+`D:\Data_Science_Lab_Fall_2026\Lab_11\logistic_model.joblib`
+
+### 7. Streamlit Application Testing
+
+**Test Case 1**
+
+- Age: 35
+- Balance: 1000 EUR
+- Predicted class: [Enter Yes/No]
+- Probability of subscription: [Enter percentage]
+
+Screenshot: `prediction1.png`
+
+**Test Case 2**
+
+- Age: 50
+- Balance: 0 EUR
+- Predicted class: [Enter Yes/No]
+- Probability of subscription: [Enter percentage]
+
+Screenshot: `prediction2.png`
+
+### 8. Saved Model Loading Verification
+
+The Streamlit application was stopped and restarted to verify that the previously saved model could be loaded again without retraining.
+
+
+### 9. Reflection Questions
+
+**Q1. Why do we save the fitted pipeline instead of only the classifier?**
+
+We save the complete pipeline because it includes both the StandardScaler and Logistic Regression model. This ensures that new input data receives the same preprocessing before prediction.
+
+**Q2. What does the subscription probability in the Streamlit app represent?**
+
+It represents the model's estimated probability that a customer will subscribe to a term deposit. It is expressed as a percentage between 0% and 100%.
+
+**Q3. How did you verify the LLM's suggestion, and why should zero balances not be removed automatically?**
+
+I verified the suggestion by using independent pandas methods to count missing values and zero balances. Both methods produced matching results. Zero balances should not be removed automatically because they represent valid customer bank balances rather than missing data.
+
